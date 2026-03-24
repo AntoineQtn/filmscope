@@ -1,29 +1,8 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
-import HomeView from '@/views/HomeView.vue'
-import FilmDetailView from '@/views/FilmDetailView.vue'
-import FavoritesView from '@/views/FavoritesView.vue'
+import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
-  // createWebHashHistory : URLs en #/... — fonctionne sans config serveur
-  // createWebHistory : URLs propres — nécessite config serveur (production)
-  history: createWebHashHistory(),
-  routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: HomeView
-    },
-    {
-      path: '/film/:id',   // :id = paramètre dynamique
-      name: 'film-detail',
-      component: FilmDetailView
-    },
-    {
-      path: '/favorites',
-      name: 'favorites',
-      component: FavoritesView
-    }
-  ]
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [],
 })
 
 export default router
