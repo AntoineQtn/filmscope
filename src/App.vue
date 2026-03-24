@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import FilmCard from './components/FilmCard.vue'
+import SearchBar from './components/SearchBar.vue'
 
 const films = [
   { id: 1, title: 'Inception', year: 2010, poster_url: 'https://placehold.co/200x300?text=Inception' },
@@ -9,6 +10,10 @@ const films = [
 ]
 
 const searchTerm = ref('')
+
+function handleSearch(value) {
+  searchTerm.value = value
+}
 
 const filteredFilms = computed(() => {
   if (searchTerm.value === '') return films
@@ -27,7 +32,8 @@ function handleFavorite(film){
   <div>
     <h1>FilmScope</h1>
 
-    <input v-model="searchTerm" placeholder="Rechercher un film..." />
+    <SearchBar @search="handleSearch" />
+
     <p>{{ filteredFilms.length }} résultat(s)</p>
 
     <p v-if="filteredFilms.length === 0">Aucun film trouvé.</p>

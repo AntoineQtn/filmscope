@@ -13,7 +13,7 @@ const emit = defineEmits(['add-favorite'])
     <img :src="film.poster_url" :alt="film.title" />
     <h2>{{film.title}}</h2>
     <p>{{film.year}}</p>
-    <button @click="emit('add-favorite', film)">Ajouter aux favoris</button>/>
+    <button @click="emit('add-favorite', film)">Ajouter aux favoris</button>
   </div>
 
 </template>
