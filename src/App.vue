@@ -11,6 +11,16 @@ const films = [
     <h1>FilmScope</h1>
     <p>{{ films.length }} films disponibles</p>
 
+    <p v-if="films.length === 0">Aucun film disponible pour le moment</p>
+
+    <div v-else>
+      <div v-for="film in films" :key="film.id">
+        <img :src="film.poster_url" :alt="film.title" />
+        <h2>{{film.title}}</h2>
+        <p>{{film.year}}</p>
+      </div>
+    </div>
+
     <h2>{{films[0].title}}</h2>
     <p>Année : {{films[0].year}}</p>
     <img :src="films[0].poster_url" alt="Poster du film">
