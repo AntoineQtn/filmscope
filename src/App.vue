@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
+import FilmCard from './components/FilmCard.vue'
 
 const films = [
   { id: 1, title: 'Inception', year: 2010, poster_url: 'https://placehold.co/200x300?text=Inception' },
@@ -15,6 +16,11 @@ const filteredFilms = computed(() => {
     film.title.toLowerCase().includes(searchTerm.value.toLowerCase())
   )
 })
+
+function handleFavorite(film){
+  console.log('Ajouté aux favoris: ', film.title)
+}
+
 </script>
 
 <template>
@@ -27,11 +33,12 @@ const filteredFilms = computed(() => {
     <p v-if="filteredFilms.length === 0">Aucun film trouvé.</p>
 
     <div v-else>
-      <div v-for="film in filteredFilms" :key="film.id">
-        <h2>{{ film.title }}</h2>
-        <img :src="film.poster_url" :alt="film.title" />
-        <p>{{ film.year }}</p>
-      </div>
+      <FilmCard
+      v-for="film in filteredFilms"
+      :key="film.id"
+      :film="film"
+      @add-favorite="handleFavorite"
+      />
     </div>
   </div>
 </template>
