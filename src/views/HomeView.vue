@@ -62,16 +62,22 @@ onMounted(() => loadPopularFilms())
         Aucun film trouvé.
       </p>
 
-      <div
+      <TransitionGroup
+        tag="div"
         v-else
+        appear
         class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
+        enter-active-class="transition-all duration-300 ease-out"
+        enter-from-class="opacity-0 translate-y-4"
+        enter-to-class="opacity-100 translate-y-0"
       >
         <FilmCard
-          v-for="film in films"
+          v-for="(film, index) in films"
           :key="film.id"
           :film="film"
+          :style="{ transitionDelay: index * 50 + 'ms' }"
         />
-      </div>
+      </TransitionGroup>
     </template>
   </div>
 </template>

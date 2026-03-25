@@ -2,11 +2,14 @@
 import { useRouter } from 'vue-router'
 import { useFavoriteStore } from '@/stores/favoriteStore.ts'
 import type { Film } from '@/types'
+import { inject } from 'vue'
 
 const router = useRouter()
 const favoriteStore = useFavoriteStore()
 
 const props = defineProps<{ film: Film }>()
+
+const showToast = inject<(message: string) => void>('showToast')
 
 function goToDetail(): void {
   router.push('/film/' + props.film.id)
@@ -15,8 +18,10 @@ function goToDetail(): void {
 function toggleFavorite(): void {
   if (favoriteStore.isFavorite(props.film.id)) {
     favoriteStore.removeFavorite(props.film)
+    showToast?.(`❌  ${props.film.title} retiré des favoris`)
   } else {
     favoriteStore.addFavorite(props.film)
+    showToast?.(`❤️  ${props.film.title} ajouté aux favoris`)
   }
 }
 

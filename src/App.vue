@@ -1,7 +1,9 @@
 <template>
   <div class="min-h-screen bg-zinc-950 text-white">
     <nav class="bg-zinc-900 border-b border-zinc-800 px-6 py-4 flex items-center justify-between">
-      <RouterLink class="text-xl font-bold text-violet-400 tracking-wide" to="/">🎬 FilmScope</RouterLink>
+      <RouterLink class="text-xl font-bold text-violet-400 tracking-wide" to="/"
+        >🎬 FilmScope</RouterLink
+      >
       <div class="flex gap-6">
         <RouterLink
           to="/"
@@ -24,13 +26,61 @@
     </nav>
 
     <main class="max-w-7xl mx-auto px-6 py-8">
-      <RouterView />
+      <RouterView v-slot="{ Component }">
+        <Transition
+          enter-active-class="transition-all duration-200 ease-out"
+          enter-from-class="opacity-0 translate-y-2"
+          enter-to-class="opacity-100 translate-y-0"
+          leave-active-class="transition-all duration-200 ease-in"
+          leave-from-class="opacity-100 translate-y-0"
+          leave-to-class="opacity-0 -translate-y-2"
+          mode="out-in"
+        >
+          <component :is="Component" :key="$route.path" />
+        </Transition>
+      </RouterView>
     </main>
+
+    <ToastNotification :visible="toastVisible" :message="toastMessage" />
 
   </div>
 </template>
 
+<!--<style scoped>-->
+<!--.page-enter-active,-->
+<!--.page-leave-active {-->
+<!--  transition:-->
+<!--    opacity 0.2s ease,-->
+<!--    transform 0.2s ease;-->
+<!--}-->
+
+<!--.page-enter-from {-->
+<!--  opacity: 0;-->
+<!--  transform: translateY(8px);-->
+<!--}-->
+
+<!--.page-leave-to {-->
+<!--  opacity: 0;-->
+<!--  transform: translateY(-8px);-->
+<!--}-->
+<!--</style>-->
+
 <script setup lang="ts">
+import {ref, provide} from 'vue'
+import ToastNotification from '@/components/ToastNotification.vue'
 import { useFavoriteStore } from '@/stores/favoriteStore.ts'
+
 const favoriteStore = useFavoriteStore()
+
+const toastVisible = ref<boolean>(false)
+const toastMessage = ref<string>('')
+
+function showToast(message: string): void {
+  toastMessage.value = message
+  toastVisible.value = true
+  setTimeout(() => toastVisible.value = false, 2000)
+}
+
+provide('showToast', showToast)
+
 </script>
