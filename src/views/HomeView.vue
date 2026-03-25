@@ -1,45 +1,9 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
 import FilmCard from '@/components/FilmCard.vue'
 import SearchBar from '@/components/SearchBar.vue'
-import { getPopularFilms, searchFilms } from '@/services/tmdbService.ts'
-import type { Film } from '@/types'
+import { useFilms } from '@/composables/useFilms'
 
-const films = ref<Film[]>([])
-const isLoading = ref<boolean>(false)
-const error = ref<string | null>(null)
-
-async function loadPopularFilms(): Promise<void> {
-  isLoading.value = true
-  error.value = null
-  try {
-    const response = await getPopularFilms()
-    films.value = response.data.results
-  } catch {
-    error.value = 'Impossible de charger les films.'
-  } finally {
-    isLoading.value = false
-  }
-}
-
-async function handleSearch(value: string): Promise<void> {
-  if (value === '') {
-    loadPopularFilms()
-    return
-  }
-  isLoading.value = true
-  error.value = null
-  try {
-    const response = await searchFilms(value)
-    films.value = response.data.results
-  } catch {
-    error.value = 'Impossible de charger les films.'
-  } finally {
-    isLoading.value = false
-  }
-}
-
-onMounted(() => loadPopularFilms())
+const { films, isLoading, error, handleSearch } = useFilms()
 </script>
 
 <template>

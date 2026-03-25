@@ -46,41 +46,12 @@
   </div>
 </template>
 
-<!--<style scoped>-->
-<!--.page-enter-active,-->
-<!--.page-leave-active {-->
-<!--  transition:-->
-<!--    opacity 0.2s ease,-->
-<!--    transform 0.2s ease;-->
-<!--}-->
-
-<!--.page-enter-from {-->
-<!--  opacity: 0;-->
-<!--  transform: translateY(8px);-->
-<!--}-->
-
-<!--.page-leave-to {-->
-<!--  opacity: 0;-->
-<!--  transform: translateY(-8px);-->
-<!--}-->
-<!--</style>-->
-
 <script setup lang="ts">
-import {ref, provide} from 'vue'
+import { useToast } from '@/composables/useToast'
+import { useFavoriteStore } from '@/stores/favoriteStore'
 import ToastNotification from '@/components/ToastNotification.vue'
-import { useFavoriteStore } from '@/stores/favoriteStore.ts'
 
 const favoriteStore = useFavoriteStore()
-
-const toastVisible = ref<boolean>(false)
-const toastMessage = ref<string>('')
-
-function showToast(message: string): void {
-  toastMessage.value = message
-  toastVisible.value = true
-  setTimeout(() => toastVisible.value = false, 2000)
-}
-
-provide('showToast', showToast)
+const { toastVisible, toastMessage } = useToast()
 
 </script>

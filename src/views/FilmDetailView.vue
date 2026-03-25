@@ -3,20 +3,19 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getFilmDetail } from '../services/tmdbService.ts'
 import { useFavoriteStore } from '@/stores/favoriteStore.ts'
+import { usePosterUrl } from '@/composables/usePosterUrl'
 import type { Film } from '@/types'
 
 const route = useRoute()
 const router = useRouter()
 const favoriteStore = useFavoriteStore()
+const { getPosterUrlLarge } = usePosterUrl()
+
 
 const film = ref<Film | null>(null)
 const isLoading = ref<boolean>(false)
 const error = ref<string | null>(null)
 
-function getPosterUrl(path: string | null): string {
-  if (!path) return 'https://placehold.co/200x300?text=No+Image'
-  return 'https://image.tmdb.org/t/p/w200' + path
-}
 
 function toggleFavorite(): void {
   if (!film.value) return
@@ -61,7 +60,7 @@ onMounted(async (): Promise<void> => {
 
       <div class="shrink-0">
         <img
-          :src="getPosterUrl(film.poster_path)"
+          :src="getPosterUrlLarge(film.poster_path)"
           :alt="film.title"
           class="w-64 rounded-xl border border-zinc-800"
         />

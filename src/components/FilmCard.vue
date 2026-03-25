@@ -2,14 +2,18 @@
 import { useRouter } from 'vue-router'
 import { useFavoriteStore } from '@/stores/favoriteStore.ts'
 import type { Film } from '@/types'
-import { inject } from 'vue'
+import { useToast } from '@/composables/useToast'
+import { usePosterUrl } from '@/composables/usePosterUrl'
+
 
 const router = useRouter()
 const favoriteStore = useFavoriteStore()
 
 const props = defineProps<{ film: Film }>()
 
-const showToast = inject<(message: string) => void>('showToast')
+const { showToast } = useToast()
+const { getPosterUrl } = usePosterUrl()
+
 
 function goToDetail(): void {
   router.push('/film/' + props.film.id)
@@ -25,10 +29,6 @@ function toggleFavorite(): void {
   }
 }
 
-function getPosterUrl(path: string | null ): string {
-  if (!path) return 'https://placehold.co/200x300?text=No+Image'
-  return 'https://image.tmdb.org/t/p/w200' + path
-}
 </script>
 
 <template>
