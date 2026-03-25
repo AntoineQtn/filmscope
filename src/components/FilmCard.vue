@@ -1,38 +1,71 @@
 <script setup lang="ts">
-
-import {useRouter} from 'vue-router'
-import { useFavoriteStore } from '@/stores/favoriteStore'
+import { useRouter } from 'vue-router'
+import { useFavoriteStore } from '@/stores/favoriteStore.ts'
+import type { Film } from '@/types'
 
 const router = useRouter()
 const favoriteStore = useFavoriteStore()
-const props = defineProps({
-  film: Object
-})
 
-function goToDetail(){
+const props = defineProps<{ film: Film }>()
+
+function goToDetail(): void {
   router.push('/film/' + props.film.id)
 }
-function toggleFavorite(){
-  if(favoriteStore.isFavorite(props.film.id)){
+
+function toggleFavorite(): void {
+  if (favoriteStore.isFavorite(props.film.id)) {
     favoriteStore.removeFavorite(props.film)
-  }else{
+  } else {
     favoriteStore.addFavorite(props.film)
   }
 }
 
+function getPosterUrl(path: string | null ): string {
+  if (!path) return 'https://placehold.co/200x300?text=No+Image'
+  return 'https://image.tmdb.org/t/p/w200' + path
+}
 </script>
+
 <template>
+  <div class="bg-zinc-900 rounded-xl overflow-hidden border border-zinc-800 hover:border-violet-500 transition-all hover:scale-105 cursor-pointer group">
 
-  <div>
-    <img :src="film.poster_url" :alt="film.title" @click="goToDetail" style="cursor: pointer" />
-    <h2 @click="goToDetail" style="cursor:pointer">{{film.title}}</h2>
-    <p>{{film.year}}</p>
-    <button @click="toggleFavorite">
-      {{favoriteStore.isFavorite(film.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}}
-    </button>
+    <div class="relative" @click="goToDetail">
+      <img
+        :src="getPosterUrl(film.poster_path)"
+        :alt="film.title"
+        class="w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-violet-900/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+    </div>
+
+    <div class="p-3 flex flex-col gap-2">
+      <h2
+        @click="goToDetail"
+        class="text-sm font-semibold text-white leading-tight line-clamp-2 hover:text-violet-400 transition-colors"
+      >
+        {{ film.title }}
+      </h2>
+
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-zinc-400">
+          {{ film.release_date?.slice(0, 4) }}
+        </span>
+        <span class="text-xs text-zinc-400">
+          ⭐ {{ film.vote_average?.toFixed(1) }}
+        </span>
+      </div>
+
+      <!-- Bouton favori -->
+      <button
+        @click="toggleFavorite"
+        class="w-full mt-1 py-1.5 rounded-lg text-xs font-medium transition-colors"
+        :class="favoriteStore.isFavorite(film.id)
+          ? 'bg-violet-600 hover:bg-violet-700 text-white'
+          : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white'"
+      >
+        {{ favoriteStore.isFavorite(film.id) ? '❤️ Retirer' : '🤍 Ajouter' }}
+      </button>
+    </div>
+
   </div>
-
 </template>
-<style scoped>
-
-</style>

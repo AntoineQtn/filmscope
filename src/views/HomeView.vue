@@ -1,50 +1,77 @@
-<script setup>
-import { ref, computed } from 'vue'
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
 import FilmCard from '@/components/FilmCard.vue'
 import SearchBar from '@/components/SearchBar.vue'
+import { getPopularFilms, searchFilms } from '@/services/tmdbService.ts'
+import type { Film } from '@/types'
 
-const films = [
-  { id: 1, title: 'Inception', year: 2010, poster_url: 'https://placehold.co/200x300?text=Inception' },
-  { id: 2, title: 'Interstellar', year: 2014, poster_url: 'https://placehold.co/200x300?text=Interstellar' },
-  { id: 3, title: 'The Dark Knight', year: 2008, poster_url: 'https://placehold.co/200x300?text=Dark+Knight' },
-]
+const films = ref<Film[]>([])
+const isLoading = ref<boolean>(false)
+const error = ref<string | null>(null)
 
-const searchTerm = ref('')
-
-function handleSearch(value) {
-  searchTerm.value = value
+async function loadPopularFilms(): Promise<void> {
+  isLoading.value = true
+  error.value = null
+  try {
+    const response = await getPopularFilms()
+    films.value = response.data.results
+  } catch {
+    error.value = 'Impossible de charger les films.'
+  } finally {
+    isLoading.value = false
+  }
 }
 
-const filteredFilms = computed(() => {
-  if (searchTerm.value === '') return films
-  return films.filter(film =>
-    film.title.toLowerCase().includes(searchTerm.value.toLowerCase())
-  )
-})
-
-function handleFavorite(film){
-  console.log('Ajouté aux favoris: ', film.title)
+async function handleSearch(value: string): Promise<void> {
+  if (value === '') {
+    loadPopularFilms()
+    return
+  }
+  isLoading.value = true
+  error.value = null
+  try {
+    const response = await searchFilms(value)
+    films.value = response.data.results
+  } catch {
+    error.value = 'Impossible de charger les films.'
+  } finally {
+    isLoading.value = false
+  }
 }
 
+onMounted(() => loadPopularFilms())
 </script>
 
 <template>
   <div>
-    <h1>FilmScope</h1>
-
     <SearchBar @search="handleSearch" />
 
-    <p>{{ filteredFilms.length }} résultat(s)</p>
+    <p v-if="isLoading" class="text-zinc-400 text-center py-12">
+      Chargement...
+    </p>
+    <p v-else-if="error" class="text-red-400 text-center py-12">
+      {{ error }}
+    </p>
 
-    <p v-if="filteredFilms.length === 0">Aucun film trouvé.</p>
+    <template v-else>
+      <p class="text-zinc-400 text-sm mb-6">
+        {{ films.length }} résultat(s)
+      </p>
 
-    <div v-else>
-      <FilmCard
-        v-for="film in filteredFilms"
-        :key="film.id"
-        :film="film"
-        @add-favorite="handleFavorite"
-      />
-    </div>
+      <p v-if="films.length === 0" class="text-zinc-400 text-center py-12">
+        Aucun film trouvé.
+      </p>
+
+      <div
+        v-else
+        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
+      >
+        <FilmCard
+          v-for="film in films"
+          :key="film.id"
+          :film="film"
+        />
+      </div>
+    </template>
   </div>
 </template>
