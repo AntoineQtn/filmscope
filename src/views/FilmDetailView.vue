@@ -16,13 +16,19 @@ const film = ref<Film | null>(null)
 const isLoading = ref<boolean>(false)
 const error = ref<string | null>(null)
 
-
+/**
+ * Toggles the favorite status of the current film.
+ * If the film is marked as a favorite, it will be removed from favorites.
+ * If the film is not marked as a favorite, it will be added to favorites.
+ *
+ * @return {void} This method does not return a value.
+ */
 function toggleFavorite(): void {
   if (!film.value) return
   if (favoriteStore.isFavorite(film.value!.id)) {
-    favoriteStore.removeFavorite(film.value!) // ← si déjà favori, on retire
+    favoriteStore.removeFavorite(film.value!)
   } else {
-    favoriteStore.addFavorite(film.value!)    // ← sinon on ajoute
+    favoriteStore.addFavorite(film.value!)
   }
 }
 

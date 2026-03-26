@@ -6,6 +6,7 @@ defineProps<{
 </script>
 
 <template>
+
   <Transition
     enter-active-class="transition-all duration-300 ease-out"
     enter-from-class="opacity-0 translate-y-4"

@@ -9,16 +9,28 @@ import { usePosterUrl } from '@/composables/usePosterUrl'
 const router = useRouter()
 const favoriteStore = useFavoriteStore()
 
+/**
+ * Props object defining the properties for a component.
+ *
+ * @typedef {Object} Props
+ * @property {Film} film - The film object that contains detailed information about a movie.
+ */
 const props = defineProps<{ film: Film }>()
 
 const { showToast } = useToast()
 const { getPosterUrl } = usePosterUrl()
 
-
 function goToDetail(): void {
   router.push('/film/' + props.film.id)
 }
 
+/**
+ * Toggles the favorite status of a film. If the film is currently marked as a favorite,
+ * it will be removed from the favorites; otherwise, it will be added to the favorites.
+ * A toast message is displayed to provide feedback on the action performed.
+ *
+ * @return {void} This method does not return any value.
+ */
 function toggleFavorite(): void {
   if (favoriteStore.isFavorite(props.film.id)) {
     favoriteStore.removeFavorite(props.film)
@@ -60,7 +72,6 @@ function toggleFavorite(): void {
         </span>
       </div>
 
-      <!-- Bouton favori -->
       <button
         @click="toggleFavorite"
         class="w-full mt-1 py-1.5 rounded-lg text-xs font-medium transition-colors"

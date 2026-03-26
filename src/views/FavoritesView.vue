@@ -2,6 +2,9 @@
 import { useFavoriteStore } from '@/stores/favoriteStore.ts'
 import FilmCard from '../components/FilmCard.vue'
 
+/**
+ * Use the favoriteStore to manage the list of favorite films.
+ */
 const favoriteStore = useFavoriteStore()
 </script>
 
@@ -14,7 +17,6 @@ const favoriteStore = useFavoriteStore()
       </span>
     </div>
 
-    <!-- État vide -->
     <div
       v-if="favoriteStore.favorites.length === 0"
       class="flex flex-col items-center justify-center py-24 gap-4 text-zinc-500"
@@ -29,7 +31,6 @@ const favoriteStore = useFavoriteStore()
       </RouterLink>
     </div>
 
-    <!-- Grille favoris -->
     <div
       v-else
       class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
